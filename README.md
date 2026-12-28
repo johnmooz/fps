@@ -33,3 +33,7 @@ Le fichier de signature de l'APK n'est pas dans le dépôt. Sans lui, une nouvel
 - Sons d'armes : Free Firearm Sound Library (CC0) ; bruits de pas : Fantozzi (CC0)
 - Polices Saira et Saira Stencil One (licence OFL)
 - [three.js](https://threejs.org) et [PeerJS](https://peerjs.com) (licence MIT)
+
+## Application iPhone et iPad
+
+`Breche.ipa` est fabriqué par `python3 ios/construire-ipa.py` (Python et Pillow, sans Mac). Après une modification de `jeu/`, augmenter `version` dans `ios/app.json` et relancer ce script. L'IPA n'est pas signé : Sideloadly ou AltStore le signe à l'installation. `ios/programme-ios` est `ios/Application.swift` compilé avec Xcode ; il ne change pas quand le jeu change.
