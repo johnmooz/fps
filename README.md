@@ -1,1 +1,32 @@
-# fps
+# Brèche
+
+Jeu de tir tactique en équipe, en 3D, seul ou en ligne avec un code à 4 lettres.
+
+**Jouer et télécharger : https://johnmooz.github.io/fps/**
+
+- 5 cartes : Médina, Port-Acier, Fort-Givre, Vieux-Bourg, Tour Zénith
+- 2 camps : Sentinelles et Corbeaux
+- 5 armes : pistolet, revolver, mitraillette, fusil à pompe, sniper
+- 3 modes : Bombe, Élimination, Mêlée, de 1 contre 1 à 5 contre 5
+- Clavier et souris, manette, tactile, casque VR
+
+## Contenu du dépôt
+
+| Dossier | Rôle |
+| --- | --- |
+| `index.html`, `images/` | page d'accueil avec les liens vers toutes les versions |
+| `jeu/` | le jeu (page web, three.js) |
+| `windows/` | programme Windows : `sh windows/construire.sh` crée `Breche_Windows.zip` |
+| `apk/` | application Android et Quest : `bash apk/construire-apk.sh` crée `Breche.apk` |
+| `outils/` | fabrication des cartes, armes et personnages (Python, Blender en module `bpy`, C) |
+
+Après une modification du jeu : `python3 outils/sw.py`, puis refaire le zip et l'APK.
+Le fichier de signature de l'APK n'est pas dans le dépôt. Sans lui, une nouvelle version demande de désinstaller l'ancienne.
+
+## Ressources libres utilisées
+
+- Textures et ciels : [Poly Haven](https://polyhaven.com) et [ambientCG](https://ambientcg.com) (CC0)
+- Corps et vêtements de base des personnages : [MakeHuman](http://www.makehumancommunity.org) (CC0)
+- Sons d'armes : Free Firearm Sound Library (CC0) ; bruits de pas : Fantozzi (CC0)
+- Polices Saira et Saira Stencil One (licence OFL)
+- [three.js](https://threejs.org) et [PeerJS](https://peerjs.com) (licence MIT)

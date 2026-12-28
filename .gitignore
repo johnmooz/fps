@@ -1,0 +1,6 @@
+windows/*.syso
+windows/jeu/
+windows/sortie/
+__pycache__/
+*.jks
+*.idsig
