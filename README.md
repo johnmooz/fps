@@ -16,9 +16,12 @@ Jeu de tir tactique en équipe, en 3D, seul ou en ligne avec un code à 4 lettre
 | --- | --- |
 | `index.html`, `images/` | page d'accueil avec les liens vers toutes les versions |
 | `jeu/` | le jeu (page web, three.js) |
+| `relais/` | relais des parties en ligne (Cloudflare Worker `breche-salles`) : `npx wrangler deploy` depuis ce dossier |
 | `windows/` | programme Windows : `sh windows/construire.sh` crée `Breche_Windows.zip` |
 | `apk/` | application Android et Quest : `bash apk/construire-apk.sh` crée `Breche.apk` |
 | `outils/` | fabrication des cartes, armes et personnages (Python, Blender en module `bpy`, C) |
+
+En ligne, les messages passent par le relais. Si le créateur s'en va, le relais nomme un autre joueur, qui reprend la partie. Si le relais ne répond pas, le jeu se connecte en direct avec PeerJS.
 
 Après une modification du jeu : `python3 outils/sw.py`, puis refaire le zip et l'APK.
 Le fichier de signature de l'APK n'est pas dans le dépôt. Sans lui, une nouvelle version demande de désinstaller l'ancienne.

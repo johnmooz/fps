@@ -1,0 +1,2 @@
+// Publier : npx wrangler deploy (depuis ce dossier)
+{ "name": "breche-salles", "main": "salle.js", "compatibility_date": "2026-03-01", "durable_objects": { "bindings": [{ "name": "SALLES", "class_name": "Salle" }] }, "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Salle"] }] }
