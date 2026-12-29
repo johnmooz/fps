@@ -3,7 +3,7 @@
 // Trames : invité « =msg » ; hôte « *msg » (tous), « -id|msg » (tous sauf id), « >id|msg » (un seul) ; réglages « !… » ; reçu « id|msg » ou « !{…} ».
 import { DurableObject } from 'cloudflare:workers';
 const MAX = 10, MUET = 5000, SEUL = 600000, SALON = 90000;
-const origineOk = o => o === 'https://johnmooz.github.io' || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o || '');
+const origineOk = o => ['https://johnmooz.github.io', 'jeu://app', 'null'].includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o || '');
 export default {
   async fetch(q, env) {
     const u = new URL(q.url), code = u.pathname.slice(1); if (!/^[A-Z]{4}$/.test(code)) return new Response('Relais des parties de Brèche');
