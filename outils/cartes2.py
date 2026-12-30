@@ -31,7 +31,7 @@ def manoir():
     c.cadre='boisF';c.porteM='noyer';c.linteau='tombe';c.terrain('mousse',60);c.J['air']='brume'
     for a in((-1.7,-32,1.7,-10.6),(-1.7,10,1.7,32),(-22,-1.2,-12.2,1.2),(12.2,-1.2,19,1.2)): c.tapis(*a,'chemin',.015)
     H=3.6;X0,Z0,X1,Z1=-11,-8.5,11,8.5;T={0:[trou(0,6.4,'N',2.4,H)],1:[trou(2.9,-5.6,'S',1.2,H)]}
-    A=dict(h=H,N='W2.8 v7 D11 v15 W19.2',S='W2.8 v7 D11 v15 W19.2',W='W3.5 d8.2 W13',E='W3.5 d8.2 W13',sol='damier',mur='papierR',plaf='planches');B=dict(h=H,N='v2.6 v5.6 F11 v16.4 v19.4',S='v2.6 v5.6 F11 v16.4 v19.4',W='v3 d8.2 v13',E='v3 v8 v13',sol='chevron',mur='papierV',plaf='planches');D=dict(h=2.8,N='s4 s8 v11 s14 s18',S='s4 s8 v11 s14 s18',W='v4 v12',E='v4 v12',sol='planches',mur='bardeau',plaf='planches')
+    A=dict(h=H,N='W2.8 v7 D11 v15 W19.2',S='W2.8 v7 D11 v15 W19.2',W='W3.5 d6.4 W13',E='W3.5 d6.4 W13',sol='damier',mur='papierR',plaf='planches');B=dict(h=H,N='v2.6 v5.6 F11 v16.4 v19.4',S='v2.6 v5.6 F11 v16.4 v19.4',W='v3 d6.9 v13',E='v3 v6.4 v13',sol='chevron',mur='papierV',plaf='planches');D=dict(h=2.8,N='s4 s8 v11 s14 s18',S='s4 s8 v11 s14 s18',W='v4 v12',E='v4 v12',sol='planches',mur='bardeau',plaf='planches')
     c.bat(X0,Z0,X1,Z1,[A,B,D],'pierreG',None,0,T,corniche='tombe');c.toit2(X0,Z0,X1,Z1,2*H+2.8,4.6,'x','ardoise','pierreG',.7);plaf(c,X0+.25,Z0+.25,X1-.25,Z1-.25,2*H+2.78,'planchesB')
     esc(c,0,6.4,'N',0,H,2.4,'marbre','noyer','boisF');esc(c,2.9,-5.6,'S',H,2*H,1.2,'planches','noyer','boisF')
     for x in(X0,X1):
@@ -41,7 +41,7 @@ def manoir():
     c.cloison('x',4.06,X1-.25,0,0,H-.25,'papierB','o5.4');c.porteM='papierR';c.cloison('x',X0+.25,-4.06,0,0,H-.25,'papierR','d1.4');c.porteM='noyer'
     c.tapis(-1.3,-8.2,1.3,-.2,'velours',.036);c.pose('lustre',0,-3.6,H-.25);c.L.append((0,2.35,-3.6,34,24,12,.35,0,-1,0,-1))
     c.site('A',0,-4.2);[c.pose('colonne',x,z,0) for x in(-3,3) for z in(-6.6,-1.2)];c.pose('armure',-3.3,2.6,0,90);c.pose('armure',3.3,2.6,0,-90);c.pose('horlogeC',3.6,7.3,0,-90);[c.pose('portrait'+k,x,z,1.9,r) for k,x,z,r in(('',-3.93,.4,90),('2',3.93,.4,-90),('2',-3.93,-2.6,90),('',3.93,-2.6,-90))]
-    c.pose('piano',-7.4,-4.4,0,200);c.pose('fauteuil',-9.6,-2.2,0,120);c.pose('fauteuil',-9.4,-6.6,0,60);c.boite(-10.75,0,-4.0+8.6-.0,-10.2,2.2,6.2,'tombe') if 0 else None
+    c.pose('piano',-7.4,-4.4,0,200);c.pose('fauteuil',-8.2,-1.6,0,120);c.pose('fauteuil',-9.4,-6.6,0,60);c.boite(-10.75,0,-4.0+8.6-.0,-10.2,2.2,6.2,'tombe') if 0 else None
     c.boite(-9.0,0,7.6,-6.2,3.35,8.25,'moellon');c.boite(-8.4,.0,7.55,-6.8,1.0,7.62,'noir',False);c.feu(-7.6,.12,7.45,.6,8);c.boite(-9.2,1.3,7.4,-6,1.42,7.65,'noyer',False);c.pose('miroir',-7.6,7.58,2.35,180);c.pose('canape',-7.6,4.6,0,0);c.mob('tableRonde',-7.6,5.9);c.pose('fauteuil',-9.8,3,0,70);c.pose('bougies',-6.4,7.5,1.42)
     [c.pose('biblio',x,z,0,r) for x,z,r in((5.4,-8,0),(7.4,-8,0),(9.4,-8,0),(10.5,-4.4,-90))];c.pose('bureau',7.4,-3.4,0,180);c.mob('chaiseBureau',7.4,-4.5,0,0);c.mob('table',7.2,4.6,0,90);c.mob('table',7.2,3.1,0,90);[c.mob('chaise',x,z,0,r) for x,z,r in((6.2,5,90),(6.2,4,90),(6.2,2.8,90),(8.2,5,-90),(8.2,3.8,-90),(8.3,2.7,-80),(7.2,6.4,180))];c.pose('bougies',7.2,3.9,.76);c.pose('armoire',10.4,6.8,0,-90)
     [c.applique(x,2.2,z,r,4.5,(1,.62,.3)) for x,z,r in((-4.1,-6,-90),(4.1,-6.4,90),(-4.1,5.4,-90),(4.1,6.6,90),(-3.9,5.4,90),(3.9,5.2,-90))]
@@ -53,7 +53,7 @@ def manoir():
     # grenier
     y=2*H;[c.pose(n,x,z,y,r) for n,x,z,r in(('cercueil',-7,-3,20),('cercueil',-6.6,3.4,-30),('biblio',8.4,-7.8,0),('caisseG',7.6,5.6,10),('armoire',-9.6,7.6,180),('fauteuil',9.6,0,-90),('horlogeC',-.8,7.9,180))];[c.mob(n,x,z,y) for n,x,z in(('caisseP',4.8,6.6),('carton',-3,-7),('carton',-2.4,-6.6),('tonneau',9.4,7.2),('chaise',0,0))];c.suspension(-6,y+2.75,0,5,(1,.62,.3));c.suspension(6.4,y+2.75,1.6,5,(1,.62,.3));c.pose('toileA',-10.7,-8.2,y+2.7)
     # escalier de fer extérieur, porche
-    c.escalier(-12.4,6.2,'N',1.2,0,H,None,'larmee','noir');c.dalle(-13.1,-1.6,-11,.8,H,'larmee','noir',.12);c.rampe(-13.1,-1.6,-13.1,.8,H,'noir');c.rampe(-13.1,-1.6,-11,-1.6,H,'noir');c.rampe(-11.75,.8,-11,.8,H,'noir')
+    c.escalier(-12.4,6.2,'N',1.2,0,H,None,'larmee','noir');c.dalle(-13.1,-2.2,-11,.8,H,'larmee','noir',.12);c.rampe(-13.1,-2.2,-13.1,.8,H,'noir');c.rampe(-13.1,-2.2,-11,-2.2,H,'noir');c.rampe(-11.75,.8,-11,.8,H,'noir')
     for s in(-1,1): c.dalle(-3.4,s*11.1 if s<0 else 8.5,3.4,-8.5 if s<0 else 11.1,3.35,'ardoise','planches',.2);[c.pose('colonne',x,s*10.7,0) for x in(-3,3)];c.tapis(-3.6,-11.2 if s<0 else 8.5,3.6,-8.5 if s<0 else 11.2,'dalleS',.05);c.pose('gargouille',-3.9,s*12.2,0,0 if s>0 else 180);c.pose('gargouille',3.9,s*12.2,0,0 if s>0 else 180);c.applique(-1.5,2.4,s*8.52,0 if s>0 else 180,7,(1,.6,.28));c.applique(1.5,2.4,s*8.52,0 if s>0 else 180,7,(1,.6,.28))
     # cimetière et crypte (objectif B)
     c.cadre='tombe';c.porteM='rouille';c.bat(-28,-6,-20,6,[dict(h=3.4,N='s4',S='s4',E='D5.75',W='',sol='dalleS',mur='pierreG',plaf='pierreG')],'pierreG','ardoise',.6,corniche='tombe',acces=[('E',2.2,.9)]);c.echelle(-19.98,-3.8,'W',0,3.4);c.site('B',-24,0);c.pose('cercueil',-26.4,-3.6,0,0);c.pose('cercueil',-26.4,3.6,0,0);c.pose('trone',-27.2,0,0,90);[c.pose('bougies',x,z) for x,z in((-27,-1.6),(-27,1.6),(-21,-5),(-21,5))];[c.L.append((x,.6,z,11,7,2.6,.06,0,-1,0,-1)) for x,z in((-27,-1.6),(-27,1.6),(-21,-5),(-21,5))];c.pose('caisseG',-22,-4.6,0,8)
@@ -98,7 +98,7 @@ def aeroport():
     # terminal
     Z0,Z1,X0,X1=6,24,-26,26;H=3.6;L=lambda *v:' '.join('F%g'%x for x in v)
     c.boite(X0,H-.0,Z0-.35,X1,H+.25,Z0,'acier',False);t0=trou(-6,20.4,'N',2.4,H);t1=trou(8,9.8,'S',2.4,H);atr=(-3.4,10.4,5.6,19.6)
-    N0=L(3,7)+' g12.4 '+L(17.4,21.4)+' D26 '+L(30.6,34.6)+' g39.6 '+L(45,49);S0=L(3,7,11)+' D16 '+L(21,25.9,30.8)+' D36 '+L(41,45,49);N1=L(3,7,11,15,19,23,27)+' O34.3 '+L(41,45,49);S1=L(3,7,11,15,19,23,27,31,35,39,43,47)
+    N0=L(3,7)+' g13.6 '+L(17.4,21.4)+' D26 '+L(30.6,34.6)+' g39.6 '+L(45,49);S0=L(3,7,11)+' D16 '+L(21,25.9,30.8)+' D36 '+L(41,45,49);N1=L(3,7,11,15,19,23,27)+' O36.3 '+L(41,45,49);S1=L(3,7,11,15,19,23,27,31,35,39,43,47)
     c.bat(X0,Z0,X1,Z1,[dict(h=H,N=N0,S=S0,W='F3 D8.6 F14',E='F3 D8.6 F14',sol='dalleG',mur='blanc'),dict(h=H,N=N1,S=S1,W='F3 F8.6 F14',E='F3 d8.6 F14',sol='moquette2',mur='blanc')],'blanc','gravier',1.0,{0:[t0,t1,atr]},corniche='acier',acces=[('E',9.6,.9)])
     for tr,(x,z,d) in((t0,(-6,20.4,'N')),(t1,(8,9.8,'S'))):
         esc(c,x,z,d,0,H,2.4,'caoutchouc','acier','acier');s=-1 if d=='N' else 1
@@ -106,7 +106,7 @@ def aeroport():
             for i in range(20): zz=z+s*i*.27;y=(i+1)*.18;c.boite(x+g,y,min(zz,zz+s*.27),x+g+.2,y+.85,max(zz,zz+s*.27),'acier' if g==-.1 else 'grisC',False)
     for a in((atr[0]-.04,atr[1],atr[0]-.04,atr[3]),(atr[2]+.04,atr[1],atr[2]+.04,atr[3]),(atr[0],atr[1]-.04,atr[2],atr[1]-.04),(atr[0],atr[3]+.04,atr[2],atr[3]+.04)): c.rampe(*a,H,'acier')
     [c.boite(x-.3,0,z-.3,x+.3,2*H-.2,z+.3,'blancM') for x in(-16,-9.4,12,19) for z in(10.4,19.6)]
-    c.panneau('DÉPARTS',-6,3.0,5.94,180,5,.7);c.panneau('DELTA AÉROPORT',0,6.2,24.06,0,13,1.3,'#ffffff','#1f4f9c');c.panneau('TERMINAL 1',14,6.2,5.94,180,7,1,'#ffffff','#1f4f9c');c.panneau('PARIS 10:25   LILLE 10:40   ROME 11:05\nMADRID 11:15   OSLO 11:30   LONDRES 11:50',1.1,2.9,20.2,180,7,1.3,'#ffd23c','#0c0e12',1);c.panneau('BAGAGES',18,3.05,12.4,180,3.4,.55,'#1a1a1a','#ffc62e',1);c.panneau('PORTE A1',8.3,6.35,7,0,3.2,.55,'#1a1a1a','#ffc62e',1);c.panneau('ENREGISTREMENT',-17,3.05,17.6,180,6,.6,'#1a1a1a','#ffc62e',1)
+    c.panneau('DÉPARTS',-6,3.0,5.94,180,5,.7);c.panneau('DELTA AÉROPORT',0,6.2,24.06,0,13,1.3,'#ffffff','#1f4f9c');c.panneau('TERMINAL 1',14,6.2,5.94,180,7,1,'#ffffff','#1f4f9c');c.panneau('PARIS 10:25   LILLE 10:40   ROME 11:05\nMADRID 11:15   OSLO 11:30   LONDRES 11:50',1.1,2.9,20.2,180,7,1.3,'#ffd23c','#0c0e12',1);c.panneau('BAGAGES',18,3.05,12.4,180,3.4,.55,'#1a1a1a','#ffc62e',1);c.panneau('PORTE A1',10.3,6.35,7,0,3.2,.55,'#1a1a1a','#ffc62e',1);c.panneau('ENREGISTREMENT',-17,3.05,17.6,180,6,.6,'#1a1a1a','#ffc62e',1)
     # enregistrement, sûreté, bagages (objectif A)
     [c.pose('enregistrement',-23+i*3.1,18.6,0,180) for i in range(5)];c.boite(-25,0,20.6,-9.6,2.6,20.8,'bleuA');[c.pose('borne',-22+i*2,15.6,0,0) for i in range(6)];[c.mob(n,x,z,0,r) for n,x,z,r in(('valise',-20.2,16.6,10),('valiseR',-16.8,16.8,70),('valise',-13.6,16.4,20),('valiseR',-2,8,0),('valise',11,16,30))];c.pose('portique',-15,9,0,90);c.pose('portique',-15,11.4,0,90);c.pose('scanner',-15,13.6,0,90);c.boite(-15.4,0,6.25,-14.6,2.4,8.2,'grisC')
     c.cloison('x',10.5,25.75,12.4,0,H-.25,'blanc','O4 O11.6');c.site('A',18,18);c.pose('tapis',18.4,18.2,0,0);[c.pose('valise' if i%2 else 'valiseR',x,z,.42,r) for i,(x,z,r) in enumerate(((15.4,17.4,90),(17.4,19,85),(19.6,17.4,95),(21.2,18.9,80)))];c.pose('caisseG',23.8,22,0,6);c.pose('chariotB',12.6,22,0,90);c.mob('valise',21,15,0,40);c.mob('valiseR',14.4,14.6,0,10);c.mob('carton',24.6,14);[c.pose('attente',x,22.9,0,180) for x in(-20,-16.6,1.4)];c.pose('distributeur',-25.2,12,0,90);c.pose('distributeur',5.8,23.2,0,180);c.pose('kiosque',1,8.4,0,180);[c.pose('jardiniere',x,z,0,0,True,.8) for x,z in((-9.4,8),(1.2,14.8),(12,8.4))];c.pose('comptoir',22,8.6,0,-90);[c.mob('tabouret',20.6,z) for z in(7.8,8.8,9.8)];c.pose('etagere',25.3,8.6,0,-90)
@@ -120,6 +120,7 @@ def aeroport():
         a,b=zb+i*dz,zb+(i+1)*dz
         for s,xx in((-1,x0),(1,x1)): p0,p1=sorted((xx,xx+s*.12));c.boite(p0,F-.1,a,p1,F+1.0+i*.14,b,'grisC');c.boite(p0,F+2.25,a,p1,F+3.0,b,'grisC');c.boite(p0,F+1.0,a,p1,F+2.3,a+.14,'grisC');c.J['vitres'].append([(p0+p1)/2,F+1.68,(a+b)/2+.06,b-a-.16,1.2,1])
     c.boite(x0-.12,F+2.9,zb-.1,x1+.12,F+3.05,Z0,'grisC');[c.boite(x-.2,0,z-.2,x+.2,2.9,z+.2,'grisF') for x in(x0+.3,x1-.3) for z in(-2.6,2.4)];[c.led((x0+x1)/2,F+2.88,z,7) for z in(-6,-1,4)]
+    c.dalle(26,14,27.4,16.6,H,'larmee','grisC',.12);c.rampe(27.37,14,27.37,15.6,H,'acier');c.rampe(26,14.03,27.4,14.03,H,'acier');c.rampe(26,16.57,27.4,16.57,H,'acier');c.echelle(27.42,16.1,'W',0,H);c.echelle(26.02,15.85,'W',H,2*H)
     # tarmac, objectif B, tour de contrôle
     c.site('B',-21,-6);c.pose('tracteurB',-24.6,-9,0,30);[c.pose('chariotB',-26.6,z,0,4) for z in(-4.6,-1)];c.pose('conteneurB',-20,-20,0,90);c.pose('conteneurV',-28.6,-20,0,0);c.pose('caisseG',-18,-3,0,12);c.pose('caisseG',-23.2,-1.8,0,-6);[c.mob(n,x,z) for n,x,z in(('barilJ',-17,-8.6),('valise',-22.6,-7.6),('caisseP',-19.6,-9.4),('cone',-12,-20),('cone',12,-21),('cone',20,-2),('cone',-10,-1))]
     c.pose('camion',21,-4,0,-80);c.pose('fourgon',-14.5,1.2,0,85);c.pose('voitureR',24,2.6,0,80);c.pose('conteneurR',12,-24,0,90);c.pose('barriere',-6,-23,0,0);c.pose('barriere',4,-26,0,10);c.pose('barriere',-14,-26,0,-6);c.pose('generateur',18,-19,0,0);c.pose('caisseG',22.4,-9.4,0,0);c.pose('caisseG',5,-20.4,0,14);c.pose('citerne',28.8,-8,0)
@@ -162,11 +163,11 @@ def pont():
     for s in(-1,1):
         z0,z1=(-27.5,-14.5) if s<0 else (14.5,27.5);ex='briqueR' if s<0 else 'enduitB';fr,ba=('S','N') if s<0 else ('N','S');vz=lambda v:v if s<0 else -v
         c.cadre='blancM';T={0:[trou(-3.6,vz(-18.4),'N' if s<0 else 'S',1.3)],1:[trou(-17.6,vz(-23.6),'S' if s<0 else 'N',1.3)]}
-        fc=lambda k:{fr:k[0],ba:k[1]};fl=dict(W='v3 v6.5 v10',E='v3 d6.4 v10')
-        c.bat(-19,z0,-2,z1,[dict(sol='damier',mur='enduitJ',**fc(('W2.6 d6 W10 d13.4','v3 d8.4 v13')),W='W3 d7 v10.4',E='W3 d6.4 W10'),dict(sol='chevron',mur='enduitV',**fc(('v3 v6.4 v9.8 v13.4','v3 v8 v13')),**fl),dict(sol='moquette2',mur='enduitB',**fc(('v3 F7.5 v13.4','v3 v8 v13')),**fl)],ex,'gravier',.9,T,corniche='gres',acces=[('E',8.8,.9)])
+        fc=lambda k:{fr:k[0],ba:k[1]};fl=dict(W='v3 v6.5 v10',E='v2.2 v5 d10.7' if s<0 else 'd1.8 v7.5 v10.3');f3=dict(W='v3 v6.5 v10',E='v3 v6.4 v10')
+        c.bat(-19,z0,-2,z1,[dict(sol='damier',mur='enduitJ',**fc(('W2.6 d6 W10 d13.4','v3 d7.1 v13')),W='W3 d7 v10.4',E='W3 W6.6 d10.7' if s<0 else 'd1.8 W5.9 W9.5'),dict(sol='chevron',mur='enduitV',**fc(('v3 v6.4 v9.8 v13.4','v3 v8 v13')),**fl),dict(sol='moquette2',mur='enduitB',**fc(('v3 F7.5 v13.4','v3 v8 v13')),**f3)],ex,'gravier',.9,T,corniche='gres',acces=[('E',8.8,.9)])
         esc(c,-3.6,vz(-18.4),'N' if s<0 else 'S',0,3.2,1.3,'planches','boisF','noir');esc(c,-17.6,vz(-23.6),'S' if s<0 else 'N',3.2,6.4,1.3,'planches','boisF','noir')
         c.echelle(-1.98,vz(-18.45) if s<0 else 14.75+8.8,'W',0,9.6) if s>0 else c.echelle(-1.98,z0+.25+8.8,'W',0,9.6)
-        c.dalle(-2,min(vz(-22.2),vz(-19.8)),-.6,max(vz(-22.2),vz(-19.8)),3.2,'larmee','noir',.12);[c.rampe(*q,3.2,'noir') for q in((-.6,vz(-22.2),-.6,vz(-19.8)),(-2,vz(-22.2),-.6,vz(-22.2)))]
+        c.dalle(-2,min(vz(-17.8),vz(-15.4)),-.6,max(vz(-17.8),vz(-15.4)),3.2,'larmee','noir',.12);[c.rampe(*q,3.2,'noir') for q in((-.6,vz(-17.8),-.6,vz(-15.4)),(-2,vz(-17.8),-.6,vz(-17.8)))]
         for y in(0,3.2,6.4):
             c.cloison('z',z0+.25,z1-.25,-10.4,y,2.95,'enduitV' if y else 'enduitJ','o4 o9');[c.suspension(x,y+2.95,vz(z),8) for x in(-15,-6.4) for z in(-17.6,-24)]
         c.pose('comptoir',-14.6,vz(-24.2),0,0 if s<0 else 180);c.pose('etagere',-14.6,vz(-26.8),0,0 if s<0 else 180);[(c.mob('tableRonde',x,vz(z)),c.mob('chaise',x-.8,vz(z),0,90),c.mob('chaise',x+.8,vz(z),0,-90)) for x,z in((-16.6,-17),(-12.6,-19))];c.pose('canape',-6.4,vz(-26.6),3.2,0 if s<0 else 180);c.pose('lit',-13,vz(-26),3.2,0 if s<0 else 180);c.pose('armoire',-9,vz(-26.8),3.2,0 if s<0 else 180);c.mob('table',-6.8,vz(-20.6),3.2,90);c.mob('chaise',-5.8,vz(-20.6),3.2,-90);c.pose('canape',-13.6,vz(-16.4),6.4,180 if s<0 else 0);c.mob('table',-6.6,vz(-24),6.4);c.mob('chaise',-6.6,vz(-23),6.4,180);c.pose('sacs',-11,vz(-15),9.6,180 if s<0 else 0);c.pose('clim',-6,vz(-24),9.6);c.pose('citerne',-16,vz(-24),9.6);c.mob('caisseP',-8.4,vz(-16.6),6.4)
@@ -186,12 +187,12 @@ def pont():
     c.tapis(-30,-.0-.12,-29.9,0,'noir') if 0 else None
     bases(c,RG(-30.4),RG(30.4));deps(c,[(-4,-26.4,0),(-4,26.4,0),(0,-31.2,0),(0,31.2,0),(-24.6,-2.4,0),(26,-20,0),(26,20,0),(13,9,D)],[(-17.6,-15.6,3.2),(-17.6,15.6,3.2),(-13,0,3.2),(24,0,-.9),(6.9,-9,D)]);return c
 # =============================================================================== 9. GARE
-def wagon(c,x0,z,L,y,ext,inte,sol):
+def wagon(c,x0,z,L,y,ext,inte,sol,bouts='WE',dec=0):
     """voiture de voyageurs dans laquelle on circule ; axe x, largeur 3 m"""
     z0,z1=z-1.5,z+1.5;H=2.5;o='D1.5 W4.6 W7 D%g W%g W%g D%g'%(L/2,L/2+2.6 if L>13 else L/2+2.5,L-4.6 if L-4.6-L/2-2.6>2.35 else L/2+5,L-1.5)
-    o='D1.5 '+' '.join('W%g'%(3.8+i*2.45) for i in range(int((L-7.6)/2.45)+1))+' D%g'%(L-1.5)
+    o='D%g '%(1.5+dec)+' '.join('W%g'%(3.8+dec+i*2.45) for i in range(int((L-7.6)/2.45)+1))+' D%g'%(L-1.5)
     lt,pm,cd=c.linteau,c.porteM,c.cadre;c.linteau=None;c.porteM=ext;c.cadre='noir'
-    c.mur('N',x0,x0+L,z0,y,H,ext,inte,o,.1);c.mur('S',x0,x0+L,z1,y,H,ext,inte,o,.1);c.mur('W',z0+.1,z1-.1,x0,y,H,ext,inte,'d1.4',.1);c.mur('E',z0+.1,z1-.1,x0+L,y,H,ext,inte,'d1.4',.1)
+    c.mur('N',x0,x0+L,z0,y,H,ext,inte,o,.1);c.mur('S',x0,x0+L,z1,y,H,ext,inte,o,.1);c.mur('W',z0+.1,z1-.1,x0,y,H,ext,inte,'d1.4' if 'W' in bouts else '',.1);c.mur('E',z0+.1,z1-.1,x0+L,y,H,ext,inte,'d1.4' if 'E' in bouts else '',.1)
     c.linteau,c.porteM,c.cadre=lt,pm,cd;c.boite(x0,y-.32,z0,x0+L,y+.03,z1,{'Y':sol,'*':'noir'});c.boite(x0,y+H,z0,x0+L,y+H+.08,z1,{'y':'blanc','*':ext});c.pose('toitWagon',x0+L/2,z,y+H+.06,90,False,1) if abs(L-16)<.1 else None
     [c.pose('bogie',x,z,y-1.17,90,False,1) for x in(x0+2.6,x0+L-2.6)]
     n=int((L-7)/1.75)
@@ -209,8 +210,8 @@ def gare():
         for x in(-24.6,25.4):
             for s in(-1,1): c.escalier(x,z+s*.65,'N' if s<0 else 'S',1.4,Y,0,1.35,'betonSol','beton')
     # trains
-    wagon(c,-21,-7,16,0,'blancM','grisC','moquette');wagon(c,-4.4,-7,16,0,'blancM','grisC','moquette');c.pose('motrice',17.6,-7,-.85,90)
-    wagon(c,-9,7,16,0,'orange','blanc','moquette2');wagon(c,7.6,7,16,0,'orange','blanc','moquette2');c.pose('motriceR',-15,7,-.85,-90)
+    wagon(c,-21,-7,16,0,'blancM','grisC','moquette','E');wagon(c,-4.4,-7,16,0,'blancM','grisC','moquette','W');c.pose('motrice',17.6,-7,-.85,90)
+    wagon(c,-9,7,16,0,'orange','blanc','moquette2','E');wagon(c,7.6,7,16,0,'orange','blanc','moquette2','W',.95);c.pose('motriceR',-15,7,-.85,-90)
     [c.boite(x0,.1,z+s*1.505-.004,x0+16,.75,z+s*1.505+.004,m,False,faces='zZ') if 0 else None for x0,z,m in() for s in(-1,1)]
     # bâtiments voyageurs nord et sud
     H=5.6
@@ -227,14 +228,14 @@ def gare():
     c.panneau('10:05 LILLE EUROPE  V1\n10:12 PARIS NORD  V2\n10:20 BRUXELLES  V1\n10:31 CALAIS  V2',0,3.6,-16.3,180,5.6,1.7,'#ffd23c','#0c0e12',1);c.panneau('ARRIVÉES\n10:02 RENNES   10:09 LYON\n10:26 NANTES   10:33 METZ',0,3.6,16.3,0,5.6,1.5,'#ffd23c','#0c0e12',1)
     # hall nord : billets, kiosque ; hall sud : café, consigne
     [c.pose('billets',x,-16.9,0,180) for x in(-11,-10,-.0-3.9+.0,)];c.pose('comptoir',-17,-24.6,0,90);c.pose('comptoir',17,-24.4,0,-90);c.pose('kiosque',-5,-23,0,20);[c.pose('attente',x,-20,0,r) for x,r in((8,0),(12,0),(-13,0))];[c.pose('attente',x,-21.2,0,180) for x in(8,12)];c.pose('jardiniere',3,-24.4,0,0,True,.85);c.pose('casiers',20,-27.2);c.pose('casiers',18,-27.2);c.pose('distributeur',22,-19,0,-90)
-    c.pose('comptoir',14,24.6,0,180);c.pose('etagere',14,27.2,0,180);[c.mob('tabouret',x,23.2) for x in(13,14,15)];[(c.mob('tableRonde',x,z),c.mob('chaise',x-.8,z,0,90),c.mob('chaise',x+.8,z,0,-90)) for x,z in((9,20),(13,19.6),(17.6,21),(8.4,24))];[c.pose('casiers',x,27.2,0,180) for x in(-19,-17,-15,-13)];c.pose('attente',-13,20.4,0,0);c.pose('attente',-17,20.4,0,0);c.pose('kiosque',1.6,23,0,200);c.pose('caisseG',-20.6,23.6,0,5);c.pose('jardiniere',-6,23.4,0,0,True,.85)
+    c.pose('comptoir',14,24.6,0,180);c.pose('etagere',11.4,27.2,0,180);[c.mob('tabouret',x,23.2) for x in(13,14,15)];[(c.mob('tableRonde',x,z),c.mob('chaise',x-.8,z,0,90),c.mob('chaise',x+.8,z,0,-90)) for x,z in((9,20),(13,19.6),(17.6,21),(8.4,24))];[c.pose('casiers',x,27.2,0,180) for x in(-19,-17,-12.2)];c.pose('attente',-13,20.4,0,0);c.pose('attente',-17,20.4,0,0);c.pose('kiosque',1.6,23,0,200);c.pose('caisseG',-20.6,23.6,0,5);c.pose('jardiniere',-6,23.4,0,0,True,.85)
     # quais : objectifs
-    c.site('A',12,0);c.site('B',-15,-12);c.pose('kiosque',4,0,0,0);c.pose('kiosque',-8,0,0,180);c.pose('caisseG',15.4,-2,0,8);c.pose('caisseG',9.6,2.4,0,-6);c.pose('caisseG',-18.4,-13.6,0,4);c.pose('chariotB',-11.4,-10.8,0,90);c.pose('chariotB',18.8,12.4,0,90);c.pose('tracteurB',14.6,12.6,0,90);[c.pose('banc',x,z,0,r) for x,z,r in((-3,-1,180),(-3,1,0),(18.6,0,90),(-14,.8,0),(4,-11.6,0),(8,11.8,180),(-4,12.2,180))];[c.pose('billets',x,z,0,r) for x,z,r in((0,-2.2,180),(0,2.2,0))]
+    c.site('A',12,0);c.site('B',-15,-12);c.pose('kiosque',4,0,0,0);c.pose('kiosque',-8,0,0,180);c.pose('caisseG',15.4,-2,0,8);c.pose('caisseG',9.6,2.4,0,-6);c.pose('caisseG',-15.6,-14.4,0,4);c.pose('chariotB',-11.4,-10.8,0,90);c.pose('chariotB',18.8,12.4,0,90);c.pose('tracteurB',14.6,12.6,0,90);[c.pose('banc',x,z,0,r) for x,z,r in((-3,-1,180),(-3,1,0),(18.6,0,90),(-14,.8,0),(4,-11.6,0),(8,11.8,180),(-4,12.2,180))];[c.pose('billets',x,z,0,r) for x,z,r in((0,-2.2,180),(0,2.2,0))]
     [c.mob(n,x,z,0,r) for n,x,z,r in(('valise',13.6,1.4,10),('valiseR',-13.2,-13.4,40),('valise',-2.4,2.6,0),('valiseR',7,-13,70),('caisseP',10.8,-2.6,0),('poubelle',6.6,3.4,0),('poubelle',-6.4,-3.4,0),('poubelle',20,-11,90),('valise',-20,12,0),('tonneau',20.8,14.4,0),('caisseP',-16.6,-10,20),('plante',-21,-16.9,0))]
     # halle : poteaux, arches et verrière
     for x in range(-27,28,9):
         [c.pose('poteauF',x,z,0) for z in(-4.4,4.4) if not -22<x<-16];c.pose('ferme',x,0,5.0,90,False,1.52)
-        [c.boite(x-.12,0,z-.12,x+.12,5.2,z+.12,'vertF') for z in(-15.2,15.2)]
+        [c.boite(x-.12,0,z-.12,x+.12,5.2,z+.12,'vertF') for z in(-15.2,15.2) if x]
     n=16;R,hh=15.2,6.7;pt=lambda i:(R*math.cos(math.pi*i/n),5.1+hh*math.sin(math.pi*i/n))
     for i in range(n):
         (a,ya),(b,yb)=pt(i),pt(i+1);vit=i in(5,6,7,8,9,10)
@@ -269,7 +270,7 @@ def foret():
     c.pose('troncC',10,-7.6,.02,90);c.pose('troncC',10,18.6,.02,84);c.pose('troncC',10,-19,.02,97)
     # grande cabane (objectif A)
     X0,Z0,X1,Z1=-22,-7,-9,6;t=trou(-20.9,4.7,'N',1.2);R='rondins'
-    c.bat(X0,Z0,X1,Z1,[dict(N='W3 d8 v11',S='v3 d6.6 W10.6',W='v4.4 v9',E='W2.8 D6.2 W10',sol='planches',mur=R,plaf='planchesB'),dict(h=2.7,N='v3 v10',S='v3 v10',W='v6',E='v2.8 d6.2 v10',sol='planches',mur=R,plaf='planchesB')],R,None,0,{0:[t]});esc(c,-20.9,4.7,'N',0,3.2,1.2,'planches',R,'planchesB');c.toit2(X0,Z0,X1,Z1,5.9,3.4,'z','bardeau',R,.9);plaf(c,X0+.25,Z0+.25,X1-.25,Z1-.25,5.88,'planchesB')
+    c.bat(X0,Z0,X1,Z1,[dict(N='W3 d8 v11',S='v2.9 d4.9 W10.6',W='v4.4 v9',E='W2.8 D6.2 W10',sol='planches',mur=R,plaf='planchesB'),dict(h=2.7,N='v3 v10',S='v3 v10',W='v6',E='v2.8 d6.2 v10',sol='planches',mur=R,plaf='planchesB')],R,None,0,{0:[t]});esc(c,-20.9,4.7,'N',0,3.2,1.2,'planches',R,'planchesB');c.toit2(X0,Z0,X1,Z1,5.9,3.4,'z','bardeau',R,.9);plaf(c,X0+.25,Z0+.25,X1-.25,Z1-.25,5.88,'planchesB')
     for y in(0,3.2):
         for x in(X0,X1):
             for z in(Z0,Z1): c.boite(x-.18,y,z-.18,x+.18,y+2.9,z+.18,'planchesB',False)
@@ -310,11 +311,11 @@ def complexe():
     c.panneau('CORBEAUX  42 : 38  SENTINELLES',-16,5.1,Z0+.3,0,7,1,'#ff5a3c','#0c0e12',1.6);[c.neon(x,H-.05,z,90,26) for x in(-24,-16,-8) for z in(-6,0,6)]
     # couloir central et accueil
     c.cloison('z',Z0+.25,Z1-.25,-3,0,H,'orange','O4 O12.1 O20.2',.25,'blanc');c.cloison('z',Z0+.25,Z1-.25,4,0,H,'blanc','F3.4 D7.4 F12.1 D16.8 F20.8',.25,'carrelage')
-    c.mur('N',-3,4,Z0,0,H,'betonB','blanc','O3.5');c.mur('S',-3,4,Z1,0,H,'betonB','blanc','O3.5');c.tapis(-2.9,Z0,3.9,Z1,'dalleG',.03);t=trou(3.1,1.9,'N',1.3);c.dalle(-2.9,Z0+.25,3.9,Z1-.25,3.2,'moquette','plafond',.25,[(2.4,-3.0,3.8,1.95)]);esc(c,3.1,1.9,'N',0,3.2,1.3,'dalleG','blanc','acier');c.dalle(-3.1,Z0,4.1,Z1,H+.25,'gravier','plafond',.25);c.pose('comptoir',-1.4,-7,0,90);c.pose('distributeur',-2.4,9.4,0,90);c.pose('distributeur',-2.4,8.2,0,90);c.pose('attente',.4,10,0,180) if 0 else None;c.mob('plante',3.4,-11.4);c.mob('plante',-2.4,-11.4)
+    c.mur('N',-3,4,Z0,0,H,'betonB','blanc','O3.5');c.mur('S',-3,4,Z1,0,H,'betonB','blanc','O3.5');c.tapis(-2.9,Z0,3.9,Z1,'dalleG',.03);t=trou(3.1,1.9,'N',1.3);c.dalle(-2.9,Z0+.25,3.9,Z1-.25,3.2,'moquette','plafond',.25,[(2.4,-3.0,3.8,1.95)]);esc(c,3.1,1.9,'N',0,3.2,1.3,'dalleG','blanc','acier');c.dalle(-3.1,Z0,4.1,Z1,H+.25,'gravier','plafond',.25);c.pose('comptoir',-1.4,-7,0,90);c.pose('distributeur',-2.4,11.4,0,90);c.pose('distributeur',-2.4,10.2,0,90);c.pose('attente',.4,10,0,180) if 0 else None;c.mob('plante',3.4,-11.4);c.mob('plante',-2.4,-11.4)
     y=3.2;[c.pose('tapisC',-1.8,z,y,-90) for z in(-10,-8.4,-6.8)];c.pose('haltere',1.6,-10,y,90);c.pose('haltere',-1.4,8.6,y,90);c.pose('haltere',-1.4,5.8,y,90);c.pose('casiers',2,12,y,180);c.mob('tabouret',2,6,y);[c.led(x,yy,z,10) for yy in(2.95,6.35) for x in(.4,) for z in(-9,-3.4,3,9)]
     # grandes baies de la salle de sport à l'étage
     # piscine (objectif B)
-    c.mur('N',4,29,Z0,0,H,'betonB','carrelage','D4 F9 F13 F17 D21.6');c.mur('S',4,29,Z1,0,H,'betonB','carrelage','D4 F9 F13 F17 D21.6');c.mur('E',Z0+.25,Z1-.25,29,0,H,'betonB','carrelage','F2.4 F6.2 D12.15 F18 F21.8');c.dalle(4,Z0,29,Z1,H+.25,'tole','blanc',.25)
+    c.mur('N',4,29,Z0,0,H,'betonB','carrelage','D4 F9 F13 F17 D20');c.mur('S',4,29,Z1,0,H,'betonB','carrelage','D4 F9 F13 F17 D21.6');c.mur('E',Z0+.25,Z1-.25,29,0,H,'betonB','carrelage','F2.4 F6.2 D12.15 F18 F21.8');c.dalle(4,Z0,29,Z1,H+.25,'tole','blanc',.25)
     for a in((4.1,Z0+.2,28.8,-8),(4.1,8,28.8,Z1-.2),(4.1,-8,8,8),(24.6,-8,28.8,8)): c.boite(a[0],-.95,a[1],a[2],.03,a[3],{'Y':'plage','*':'bassin'},faces='YxXzZ')
     c.boite(6,-1.5,-9.6,26,-.9,9.6,'bassin',faces='Y');c.boite(8,-1,-8,24.6,-.28,8,'piscine',False,faces='Y');[c.tapis(9,z-.12,23.6,z+.12,'bleuA',-.89) for z in(-5,-2,1,4)]
     for x,z,d in((8.0,-6,'W'),(8.0,6,'W'),(24.6,-6,'E'),(24.6,6,'E')): c.escalier(x+(1.35 if d=='W' else -1.35),z,d,3,-.9,.03,1.35,'bassin','bassin')
@@ -369,7 +370,8 @@ def chateau():
     for s in(-1,1):
         xo=s*W;xi=s*(W-ep);a,b=sorted((xo,xi));c.boite(a,0,-Q+ep,b,H,Q-ep,{'Y':'dalleS','*':P});p,q=sorted((xo,xo-s*.45));merlons(p,-Q+ep,q,Q-ep,H);[c.boite(*( (xi-s*.02 if s>0 else xi,H,z0,xi+.02 if s>0 else xi+.02,H+.02,z1)),P,False) for z0,z1 in()]
     # escaliers de la cour vers les remparts
-    c.escalier(-W+ep+.8,9,'N',1.5,0,H,None,P,P);c.escalier(W-ep-.8,-9,'S',1.5,0,H,None,P,P);c.escalier(-12.6,-Q+ep+.8,'W',1.5,0,H,None,P,P);c.escalier(12.6,Q-ep-.8,'E',1.5,0,H,None,P,P);
+    c.escalier(-W+ep+.8,9,'N',1.5,0,H,None,P,P);c.escalier(W-ep-.8,-9,'S',1.5,0,H,None,P,P);c.escalier(-10.9,-Q+ep+.8,'W',1.5,0,H,None,P,P);c.escalier(10.9,Q-ep-.8,'E',1.5,0,H,None,P,P)
+    for a in((-19,-16.6,-17.38,-15.05),(17.38,15.05,19,16.6),(-20.6,1.2,-19.05,2.52),(19.05,-2.52,20.6,-1.2)): c.dalle(*a,H,'dalleS',P)
     # tours d'angle
     for sx in(-1,1):
         for sz in(-1,1):
@@ -391,7 +393,7 @@ def chateau():
     c.site('B',-15,-4) if 0 else c.site('B',14.6,3)
     c.mur('S',-20.4,-11,-4.6-3.6+0,0,3,'bardeau','bardeau','O2.4 O7') if 0 else None
     for x0,x1,z0,z1,s in((-20.5,-12.5,-13.4,-7.6,1),(12.5,20.5,7.8,13.6,-1)):
-        c.bat(x0,z0,x1,z1,[dict({'S' if s>0 else 'N':'O2.2 O5.8'},h=2.9,E='o2.6',W='o2.6',**{('N' if s>0 else 'S'):'w4'},sol='boue',mur='bardeau',plaf='planchesB')],'bardeau',None,0);c.toit2(x0,z0,x1,z1,2.9,2.0,'x','paille','bardeau',.6);plaf(c,x0+.25,z0+.25,x1-.25,z1-.25,2.88,'planchesB');c.suspension((x0+x1)/2,2.86,(z0+z1)/2,7,(1,.62,.3))
+        c.bat(x0,z0,x1,z1,[dict({'S' if s>0 else 'N':'O2.2 O5.8'},h=2.9,**({'E':'o2.6'} if s>0 else {'W':'o2.6'}),**{('N' if s>0 else 'S'):'w4'},sol='boue',mur='bardeau',plaf='planchesB')],'bardeau',None,0);c.toit2(x0,z0,x1,z1,2.9,2.0,'x','paille','bardeau',.6);plaf(c,x0+.25,z0+.25,x1-.25,z1-.25,2.88,'planchesB');c.suspension((x0+x1)/2,2.86,(z0+z1)/2,7,(1,.62,.3))
     c.pose('bottes',-18.8,-11.6);c.pose('bottes',-14,-12.4,0,90);c.mob('caisseP',-15.4,-9);c.pose('ratelier',18.8,12.8,0,180);c.boite(13.4,0,11.6,15,.9,13,'moellon');c.feu(14.2,.95,12.3,.6,10);c.mob('tonneau',19.4,9);c.mob('table',17,10.4)
     c.pose('puits',-11.6,4.4,0,30);c.pose('charretteF',13.4,-4.6,0,30);c.pose('charretteF',-13.6,10.6,0,200);[c.pose('bottes',x,z,0,r) for x,z,r in((17.6,-1.6,10),(-17,0,90),(9.8,-13,0),(-9.8,13,0))];[c.pose('caisseG',x,z,0,r) for x,z,r in((12.4,4.6,8),(16.8,5.2,0),(-3.2,-13.4,0),(3.4,13.4,9),(-17.4,6.4,0),(18.4,-12.6,0))];[c.pose('etal'+k,x,z,0,r) for k,x,z,r in(('R',-10.6,-3.4,90),('B',10.6,.2+-9,0))];[c.mob(n,x,z) for n,x,z in(('tonneau',11.6,1.4),('tonneau',12.2,.6),('caisseP',15.8,-7.4),('tonneau',-12,-5),('caisseP',-15,2.4),('tonneau',4.6,-14.6),('tonneau',-4.8,14.8))];c.pose('canon',-9,-17.6,H,180);c.pose('canon',9,17.6,H,0);c.pose('canon',-9,17.6,H,0);c.pose('canon',9,-17.6,H,180);c.pose('boulets',-7,-17.2,H);c.pose('boulets',7,17.2,H)
     # abords
@@ -438,10 +440,10 @@ def centre():
         x=lambda v:s*v
         if k=='mode': [c.pose('portant',x(xa+i*2.6),za-2.6+j*2.6,y,90) for i in range(4) for j in(0,2)];[c.pose('mannequin' if i%2 else 'mannequinB',x(14.2),za+(-3.8+i*2.4 if i<2 else 1.6+(i-2)*2.2),y,-90*s) for i in range(4)];c.pose('comptoir',x(24.6),za,y,-90*s)
         if k=='super': [c.pose('rayon',x(xa+i*2.7),za+j,y,90) for i in range(4) for j in(-1.7,1.7)];c.pose('caisseEnr',x(14.7),za-3,y,0);c.mob('caisseP',x(25.8),za+3.4,y)
-        if k=='jeux': [c.pose('arcade',x(16+i*1.2),za-4.4,y,0) for i in range(7)];[c.pose('arcade',x(16+i*1.2),za+4.4,y,180) for i in range(7)];c.pose('comptoir',x(25.4),za,y,-90*s);c.mob('table',x(19),za,y);c.L.append((x(20),y+3,za,20,6,26,.4,0,-1,0,-1))
-        if k=='sport': [c.pose('portant',x(17+i*2.8),za-3,y,0) for i in range(3)];c.pose('tapisC',x(16),za+2.8,y,0);c.pose('haltere',x(19),za+3,y,0);[c.mob('ballonF' if i%2 else 'ballonB',x(22+i*.5),za+1.6,y) for i in range(4)];[c.pose('casiers',x(26.3),za+j,y,-90*s) for j in(-1.6,1.6)]
+        if k=='jeux': [c.pose('arcade',x(16+i*1.2),za-4.4,y,0) for i in range(7)];[c.pose('arcade',x(16+i*1.2),za+4.4,y,180) for i in range(7) if i!=4];c.pose('comptoir',x(25.4),za,y,-90*s);c.mob('table',x(19),za,y);c.L.append((x(20),y+3,za,20,6,26,.4,0,-1,0,-1))
+        if k=='sport': [c.pose('portant',x(17+i*2.8),za-3,y,0) for i in range(3)];c.pose('tapisC',x(16),za+2.8,y,0);c.pose('haltere',x(23.4),za+2.6,y,0);[c.mob('ballonF' if i%2 else 'ballonB',x(22+i*.5),za+1.6,y) for i in range(4)];[c.pose('casiers',x(26.3),za+j,y,-90*s) for j in(-3.4,-1.5)]
         if k=='cafe': c.pose('comptoir',x(24.4),za,y,-90*s);c.pose('etagere',x(26.3),za,y,-90*s);[(c.mob('tableRonde',x(xx),za+zz,y),c.mob('chaise',x(xx),za+zz+.8,y,180),c.mob('chaise',x(xx),za+zz-.8,y,0)) for xx in(16,19.4) for zz in(-2.4,2.4)]
-        if k=='livre': [c.pose('biblio',x(17+i*2.2),za+4.8,y,180) for i in range(4)];[c.pose('biblio',x(18+i*3),za-.4,y,90) for i in range(3)];c.pose('comptoir',x(16.2),za-4,y,0);c.pose('fauteuil',x(24.6),za-3.6,y,30)
+        if k=='livre': [c.pose('biblio',x(17+i*2.2),za+(4.8 if za>0 else -4.9),y,180 if za>0 else 0) for i in range(4)];[c.pose('biblio',x(18+i*3),za-.4,y,90) for i in range(3)];c.pose('comptoir',x(16.2),za+(-4 if za>0 else 3.6),y,0);c.pose('fauteuil',x(24.6),za-3.6,y,30)
         if k=='expo': [c.pose('comptoir',x(17+i*3.6),za,y,90) for i in range(3)];[c.pose('mannequinB',x(16),za+j,y,-90*s) for j in(-3,3)];c.pose('coffre',x(26),za+3,y,-90*s)
         [c.led(x(xx),y+hh,za+zz,11) for xx in(17,23) for zz in(-2.6,2.6)]
     shop('mode',17,-16.4,0,-1);shop('super',17.4,-6.4,0,-1);shop('super',17.4,6.4,0,-1);shop('livre',17,16.4,0,-1);shop('sport',17,-16.4,0,1);shop('cafe',17,-6.4,0,1);shop('expo',17,6.4,0,1);shop('mode',17,16.4,0,1)
@@ -532,12 +534,12 @@ def western():
     # rangée nord (façade au sud) et rangée sud (façade au nord) ; grand-rue d'ouest en est
     T=[trou(-8.0,-11.2,'N',1.2)];boutique(-9,-20,5,-8.4,1,'bardeauR','SALOON',2,coul=('#ffe6a0','#6a1a12'),bal=True,trous={0:T},mi='papierR',ouvre='O',arr='d2.4 w6 d11.4',cote=('w5','w5'));esc(c,-8.0,-11.2,'N',0,3.2,1.2,'planches','noyer','planchesB');c.site('A',-1,-13)
     c.pose('comptoir',2.2,-17.4,0,0);c.pose('comptoir',-.4,-17.4,0,0);c.pose('etagere',1,-19.4);[c.mob('tabouret',x,-16) for x in(-1.2,-.2,1.4,2.4,3.2)];c.pose('pianoD',4.4,-10,0,-90);[(c.mob('tableRonde',x,z),c.mob('chaise',x-.8,z,0,90),c.mob('chaise',x+.8,z,0,-90),c.mob('chaise',x,z+.8,0,180)) for x,z in((-4,-10.6),(1.6,-11.4),(-4.6,-14.6))];c.mob('tonneau',4.2,-19);c.mob('tonneau',-8,-19);c.pose('portrait2',-3,-19.7,1.9);c.pose('miroir',1,-19.72,2.3) if 0 else None;c.pose('lustre',-1.4,-13,2.95,0,False,.8);c.L.append((-1.4,1.9,-13,32,21,10,.3,0,-1,0,-1))
-    y=3.2;c.cloison('x',-6.0,4.75,-14.4,y,2.95,'papierV','d1.4 d7.4');c.cloison('z',-19.75,-14.46,-1,y,2.95,'papierV','');c.pose('lit',-3.8,-18.6,y);c.pose('lit',2.6,-18.6,y);c.pose('armoire',4.4,-16,y,-90);c.mob('table',1,-11.4,y);c.mob('chaise',1,-10.4,y,180);c.pose('canape',-3.6,-13.6,y,0);[c.suspension(x,yy,z,7,(1,.64,.32)) for x,yy,z in((-6,2.95,-15),(3,2.95,-15.4),(-3.8,6.15,-17),(2,6.15,-17),(-1,6.15,-11.4))]
+    y=3.2;c.cloison('x',-6.0,4.75,-14.4,y,2.95,'papierV','d1.4 d7.4');c.cloison('z',-19.75,-14.46,-1,y,2.95,'papierV','');c.pose('lit',-3.8,-18.6,y);c.pose('lit',2.6,-18.6,y);c.pose('armoire',4.4,-16,y,-90);c.mob('table',1,-11.4,y);c.mob('chaise',1,-10.4,y,180);c.pose('canape',-1.6,-13.6,y,0);[c.suspension(x,yy,z,7,(1,.64,.32)) for x,yy,z in((-6,2.95,-15),(3,2.95,-15.4),(-3.8,6.15,-17),(2,6.15,-17),(-1,6.15,-11.4))]
     boutique(9,-19,19,-8.4,1,'pierreM','BANQUE',1,coul=('#e8d28a','#17301f'),mi='enduitB',sol='damier',arr='d5');c.cloison('x',9.25,18.75,-13.4,0,2.95,'noyer','o2 b5.2 b7.6');c.site('B',14.4,-16.2);c.pose('coffre',17.8,-18.2,0,0);c.pose('coffre',16.4,-18.2,0,0);c.pose('bureau',11,-10.6,0,90);c.mob('chaise',12,-10.6,0,-90);c.pose('caisseG',11,-17.6,0,6);c.suspension(14,2.95,-11,8,(1,.7,.4));c.suspension(14,2.95,-16.2,8,(1,.7,.4));c.echelle(19.02,-15,'W',0,3.2)
     boutique(-26,-18.4,-14,-8.4,1,'bardeauV','MAGASIN',1,arr='o3 w8.4');c.pose('comptoir',-23.6,-13.4,0,90);[c.pose('etagere',x,-17.8,0,0) for x in(-24.4,-20.4)];c.pose('etagere',-14.7,-13,0,-90);[c.mob(n,x,z) for n,x,z in(('tonneau',-16,-16.8),('tonneau',-16.8,-17.4),('caisseP',-18,-12),('caisseP',-20,-9.6),('carton',-15,-10))];c.suspension(-20,2.95,-13.4,9,(1,.7,.4));c.echelle(-13.98,-13,'W',0,3.2);c.pose('sacs',-20,-9.6,3.2,180)
     # rangée sud
     boutique(-26,8.4,-14,18.4,-1,'bardeau','SHÉRIF',1,coul=('#1a1208','#d9b45a'),arr='d9');c.pose('cellule',-22.9+.0,14.2,0,0);c.pose('cellule',-20.3,14.2,0,0) if 0 else None;c.boite(-18.9,0,14.1,-18.7,2.7,18.15,'planches');c.boite(-25.75,0,14.1,-24.2,2.7,14.25,'planches');c.boite(-21.6,2.6,14.1,-18.7,2.7,14.3,'noir') if 0 else None;c.pose('lit',-25,16.8,0,0,True,.85);c.pose('bureau',-17,11,0,90);c.mob('chaise',-16,11,0,-90);c.pose('ratelier',-14.6,13.6,0,-90);c.mob('tabouret',-21,11);c.suspension(-20,2.95,11.4,8,(1,.7,.4));c.suspension(-22,2.95,16.4,5,(1,.7,.4));c.echelle(-13.98,13,'W',0,3.2);c.pose('sacs',-20,9.6,3.2,0)
-    T=[trou(6.9,17.4,'N',1.2)];boutique(-6,8.4,8,19.4,-1,'bardeauB','HÔTEL',2,coul=('#ffffff','#22344f'),bal=True,trous={0:T},mi='papierB',arr='d2.6 w6 ',cote=('w5','w4'));esc(c,6.9,17.4,'N',0,3.2,1.2,'planches','noyer','planchesB');c.pose('comptoir',-3,15.6,0,180);c.pose('etagere',-3,18.8,0,180);c.pose('canape',2.4,18.6,0,180);c.pose('fauteuil',-4.8,10,0,60);c.mob('tableRonde',-3.4,10.6);c.pose('horlogeC',5,18.9,0,180) if 0 else None;c.mob('plante',4.6,9.4);c.cloison('x',-5.75,5.6,13.6,3.2,2.95,'papierB','d3 d8.6');c.cloison('z',13.66,19.15,0,3.2,2.95,'papierB','');[c.pose('lit',x,18,3.2,180) for x in(-4,2.4)];c.mob('table',-2,10.4,3.2);c.mob('chaise',-2,11.4,3.2,180);c.pose('armoire',-5.4,15,3.2,90);[c.suspension(x,yy,z,7,(1,.68,.36)) for x,yy,z in((-3,2.95,12),(3,2.95,14.6),(-3,6.15,16.4),(3,6.15,16.4),(0,6.15,11))]
+    T=[trou(6.9,17.4,'N',1.2)];boutique(-6,8.4,8,19.4,-1,'bardeauB','HÔTEL',2,coul=('#ffffff','#22344f'),bal=True,trous={0:T},mi='papierB',arr='d2.6 w6 ',cote=('w5','w4'));esc(c,6.9,17.4,'N',0,3.2,1.2,'planches','noyer','planchesB');c.pose('comptoir',-3,15.6,0,180);c.pose('etagere',-1.1,18.8,0,180);c.pose('canape',2.4,18.6,0,180);c.pose('fauteuil',-4.8,10,0,60);c.mob('tableRonde',-3.4,10.6);c.pose('horlogeC',5,18.9,0,180) if 0 else None;c.mob('plante',4.6,9.4);c.cloison('x',-5.75,5.6,13.6,3.2,2.95,'papierB','d3 d8.6');c.cloison('z',13.66,19.15,0,3.2,2.95,'papierB','');[c.pose('lit',x,18,3.2,180) for x in(-4,2.4)];c.mob('table',-2,10.4,3.2);c.mob('chaise',-2,11.4,3.2,180);c.pose('armoire',-5.4,15,3.2,90);[c.suspension(x,yy,z,7,(1,.68,.36)) for x,yy,z in((-3,2.95,12),(3,2.95,14.6),(-3,6.15,16.4),(3,6.15,16.4),(0,6.15,11))]
     # écurie
     c.mur('N',13,25,9,0,4.7,'bardeauR','bardeau','g6');c.mur('S',13,25,20,0,4.7,'bardeauR','bardeau','g6');c.mur('W',9.25,19.75,13,0,4.7,'bardeauR','bardeau','w3 d7.5');c.mur('E',9.25,19.75,25,0,4.7,'bardeauR','bardeau','w3 w7.5');c.toit2(13,9,25,20,4.7,3,'z','bardeau','bardeauR',.6);c.tapis(13.2,9.2,24.8,19.8,'paille',.025);t=(13.25,12.6,16.6,19.75);c.dalle(*t,2.6,'planches','planchesB',.14) if 0 else None;c.dalle(20.6,9.25,24.75,19.75,2.4,'planches','planchesB',.14,[]);[c.boite(20.6-.08,0,z-.08,20.6+.08,2.3,z+.08,'planchesB') for z in(9.6,13,16.4,19.4)];c.echelle(20.58,14.6,'E',0,2.4);c.rampe(20.62,15.2,20.62,19.75,2.4,'planchesB');c.rampe(20.62,9.25,20.62,14,2.4,'planchesB');[c.pose('bottes',x,z,yy,r) for x,z,yy,r in((14.6,18.4,0,0),(23.2,18.4,2.4,0),(23.4,11,0,90),(22.6,11,2.4,0))];[c.boite(x,0,z,x+3.6,1.3,z+.1,'planchesB') for x,z in((13.3,15.6),(21,13.4),(21,16.6))];c.suspension(18,4.2,14.4,10,(1,.66,.34));c.mob('caisseP',15,10.4);c.panneau('ÉCURIE',19,3.5,8.94,180,4,.75,'#f4e6c0','#4a2a16')
     # grand-rue

@@ -75,6 +75,11 @@ func servir(w http.ResponseWriter, r *http.Request) {
 		io.WriteString(w, signature)
 		return
 	}
+	if r.URL.Path == "/fermer" { // bouton Quitter : arrêt dans quelques secondes si plus aucune fenêtre ne donne signe de vie
+		dernierSignal.Store(time.Now().Unix() - 144)
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
 	nom := path.Clean("/" + r.URL.Path)
 	if nom == "/" {
 		nom = "/index.html"
