@@ -1,4 +1,4 @@
-"""Les cinq armes (modèles originaux). Avant = -z, haut = +y, mètres. python3 armes.py"""
+"""Les armes (modèles originaux). Avant = -z, haut = +y, mètres. python3 armes.py"""
 import math,json,numpy as np,struct,subprocess
 from forme import Forme
 P=math.pi;A={}
@@ -109,10 +109,11 @@ def ao(L):
     for p,q,i in L: V.append(np.c_[p+q*.0006,q].astype('f4'));t=np.zeros((len(i)//3,20),'f4');t[:,:9]=(p[i]*40).reshape(-1,9);t[:,9:12]=.35;t[:,15]=1;J=t.view('i4');J[:,16]=-1;J[:,17:20]=i.reshape(-1,3).astype('i4')+nv;T.append(t);nv+=len(p)
     V=np.concatenate(V);V[:,:3]*=40;T=np.concatenate(T);open('/tmp/t/ao.in','wb').write(struct.pack('<8i',len(T),0,len(V),0,0,0,4,4)+struct.pack('<15f',0,1,0,0,0,0,*([1/math.pi]*9))+T.tobytes()+V.tobytes());subprocess.run(['/tmp/t/cuire','/tmp/t/ao.in','/tmp/t/ao.out','128'],check=True,stderr=subprocess.DEVNULL);D=np.fromfile('/tmp/t/ao.out','f4');return np.clip(D[4*16:4*16+4*nv].reshape(-1,4)[:,0],0,1)
 if __name__=='__main__':
+    import armes2;armes2.outils(globals())
     B=bytearray();J={}
     def bloc(a):
         o=len(B);B.extend(a.tobytes());B.extend(b'\0'*(-len(B)%4));return o
-    for n,f in dict(pistolet=pistolet,revolver=revolver,mitraillette=mitraillette,pompe=pompe,sniper=sniper).items():
+    for n,f in dict(pistolet=pistolet,revolver=revolver,mitraillette=mitraillette,pompe=pompe,sniper=sniper,**armes2.NOUVELLES,**{k:(lambda f=f:(dict(corps=f()),{})) for k,f in armes2.EQUIP.items()}).items():
         P_,pt=f();M={k:o.maille() for k,o in P_.items()};pv=np.array(pt.get('pivot',[0,0,0]));L=[(d[0]+(pv if k=='mobile' else 0),d[1],d[2+1]) for k,o in M.items() for d in o.values()];a=ao(L);j=dict(pt=pt,g={});k0=0
         for k,o in M.items():
             j['g'][k]=[]

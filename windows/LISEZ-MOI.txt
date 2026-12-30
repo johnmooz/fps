@@ -16,7 +16,7 @@ un code.
 CLAVIER   ZQSD bouger, souris viser, clic gauche tirer, clic droit épauler
           R recharger, molette ou 1 et 2 changer d'arme, Espace sauter
           C s'accroupir, Maj courir, E prendre / poser / désamorcer
-          F coup de crosse, B choisir ses armes, Tab scores, Échap pause
+          G grenade, F coup de crosse, B choisir ses armes, Tab scores, Échap pause
 MANETTE   RT tirer, LT viser, A sauter, B s'accroupir, X recharger
-          Y changer d'arme, LB action, RB coup de crosse
+          Y changer d'arme, LB action, RB grenade, bas coup de crosse
 CASQUE    Casque relié au PC : bouton « Jouer en VR » avant la partie

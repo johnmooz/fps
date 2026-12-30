@@ -6,7 +6,8 @@ Jeu de tir tactique en équipe, en 3D, seul ou en ligne avec un code à 4 lettre
 
 - 15 cartes : Médina, Port-Acier, Fort-Givre, Vieux-Bourg, Tour Zénith, Manoir des Ombres, Aéroport Delta, Pont de Minuit, Gare Centrale, Forêt Noire, Complexe Olympe, Château-Fort, Galerie Soleil, Chantier Colosse, Dusty Creek
 - 2 camps : Sentinelles et Corbeaux
-- 5 armes : pistolet, revolver, mitraillette, fusil à pompe, sniper
+- 14 armes : mitraillettes, fusil d'assaut, mitrailleuse, fusils à pompe, snipers, pistolets, revolver, canon scié
+- 4 grenades (éclats, fumigène, aveuglante, incendiaire), gilet pare-balles et casque
 - 3 modes : Bombe, Élimination, Mêlée, de 1 contre 1 à 5 contre 5
 - Clavier et souris, manette, tactile, casque VR
 

@@ -29,3 +29,6 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}h1,h2{font-
 #tourne{display:none}@media(orientation:portrait){.enjeu.tactile #tourne{display:block}}
 @media(prefers-reduced-motion:reduce){.carte img{transition:none}}
 @media(max-height:500px) and (min-width:700px){.armes{grid-template-columns:repeat(5,1fr)!important}.arme{padding:8px}.arme img{height:40px}}
+
+.arme{display:flex;flex-direction:column;align-items:stretch}.arme>*{flex:none}
+.armes h4{grid-column:1/-1;margin:12px 0 0;font-size:17px}.armes h4:first-child{margin-top:0}#ecl{position:absolute;inset:0;background:#fff;opacity:0}#pv #arm{display:block;margin-top:4px;height:6px}#pv #arm[hidden]{display:none}#pv u{display:block}#pv #arm i,#pv.bas #arm i{background:#7fb4e6}#pv #cas{width:24px;fill:#7fb4e6}#gre{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 78px);display:flex;align-items:center;gap:8px;font-size:24px;font-weight:750}#gre img{height:34px;filter:brightness(0) invert(1) drop-shadow(0 1px 3px #000);opacity:.9}#gre.vide{opacity:.4}.tactile #gre{display:none}[data-t=gre]{right:calc(env(safe-area-inset-right) + 252px);bottom:112px}#tact [data-t=gre] b{position:absolute;right:-3px;top:-5px;min-width:21px;height:21px;border-radius:11px;background:var(--j);color:var(--n);font-size:14px;line-height:21px}
