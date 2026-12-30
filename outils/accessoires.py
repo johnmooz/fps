@@ -352,7 +352,7 @@ def uvs(f):
             for i in range(n): a=b+i*2;I+=[a,a+1,a+3,a,a+3,a+2]
         o[m]=(np.array(P_,'f4'),np.array(N,'f4'),np.array(U,'f4'),np.array(I,'u4'))
     return o
-MOBILES='chaise tabouret table tableRonde chaiseBureau caisseP carton baril barilR barilJ poubelle corbeille plante munitions soins bombe'.split()
+MOBILES='chaise tabouret table tableRonde chaiseBureau caisseP carton baril barilR barilJ poubelle corbeille plante valise valiseR ballonB ballonF tonneau citrouille cone munitions soins bombe'.split()
 def ecrire(noms,L2,base):
     B=b'';J={}
     for n in noms:
@@ -361,6 +361,7 @@ def ecrire(noms,L2,base):
             J[n][m]=[len(B),len(p),len(i)];B+=p.tobytes()+np.clip(np.round(q*127),-127,127).astype('i1').tobytes();B+=b'\0'*(-len(B)%4);B+=u.tobytes()+i.astype('u2').tobytes();B+=b'\0'*(-len(B)%4)
     open(base+'.bin','wb').write(B);json.dump(J,open(base+'.json','w'),separators=(',',':'));print(base,len(B)//1024,'Ko')
 if __name__=='__main__':
+    import accessoires as A,accessoires2;L=A.L
     L2={n:uvs(f) for n,f in L.items()};D={}
     for n,o in L2.items():
         for m,t in o.items():

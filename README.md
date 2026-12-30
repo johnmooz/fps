@@ -4,7 +4,7 @@ Jeu de tir tactique en équipe, en 3D, seul ou en ligne avec un code à 4 lettre
 
 **Jouer et télécharger : https://johnmooz.github.io/fps/**
 
-- 5 cartes : Médina, Port-Acier, Fort-Givre, Vieux-Bourg, Tour Zénith
+- 15 cartes : Médina, Port-Acier, Fort-Givre, Vieux-Bourg, Tour Zénith, Manoir des Ombres, Aéroport Delta, Pont de Minuit, Gare Centrale, Forêt Noire, Complexe Olympe, Château-Fort, Galerie Soleil, Chantier Colosse, Dusty Creek
 - 2 camps : Sentinelles et Corbeaux
 - 5 armes : pistolet, revolver, mitraillette, fusil à pompe, sniper
 - 3 modes : Bombe, Élimination, Mêlée, de 1 contre 1 à 5 contre 5
@@ -23,12 +23,14 @@ Jeu de tir tactique en équipe, en 3D, seul ou en ligne avec un code à 4 lettre
 
 En ligne, les messages passent par le relais. Si le créateur s'en va, le relais nomme un autre joueur, qui reprend la partie. Si le relais ne répond pas, le jeu se connecte en direct avec PeerJS.
 
+Pour refaire une carte : `pip install bpy opencv-python-headless`, lier `/tmp/t/tex` à `jeu/tex`, compiler `outils/cuire.c` vers `/tmp/t/cuire`, puis dans `outils/` : `python3 accessoires.py` et `python3 cartes.py manoir`. Les cartes 6 à 15 sont dans `cartes2.py`, leurs objets dans `accessoires2.py`. La géométrie est compressée (`.binz`, gzip).
+
 Après une modification du jeu : `python3 outils/sw.py`, puis refaire le zip et l'APK.
 Le fichier de signature de l'APK n'est pas dans le dépôt. Sans lui, une nouvelle version demande de désinstaller l'ancienne.
 
 ## Ressources libres utilisées
 
-- Textures et ciels : [Poly Haven](https://polyhaven.com) et [ambientCG](https://ambientcg.com) (CC0)
+- Textures et ciels : [Poly Haven](https://polyhaven.com) et [ambientCG](https://ambientcg.com) (CC0) ; ballast, sol de forêt, papier peint et paille calculés par `outils/textures.py`
 - Corps et vêtements de base des personnages : [MakeHuman](http://www.makehumancommunity.org) (CC0)
 - Sons d'armes : Free Firearm Sound Library (CC0) ; bruits de pas : Fantozzi (CC0)
 - Polices Saira et Saira Stencil One (licence OFL)

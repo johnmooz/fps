@@ -1,4 +1,4 @@
-"""Les cinq cartes. python3 cartes.py [id…] [-q échantillons] [-l taille]"""
+"""Les quinze cartes (les dix dernières sont dans cartes2.py). python3 cartes.py [id…] [-q échantillons] [-l taille]"""
 import sys,random,math,numpy as np
 import carte as K
 from carte import Carte,ACC
@@ -263,7 +263,8 @@ def tour():
     [c.lampe(x,z and .5,z,(.25,.6,1),6,.1) for x,z in((-28,-28),(28,-28),(-28,28),(28,28))];[c.pose('neon',0,0) for _ in()];c.lampe(0,8.2,3,(1,.7,.4),18,.1);c.lampe(-14,8.6,-4,(1,.75,.45),14,.1);c.lampe(14,8.6,4,(1,.75,.45),14,.1)
     c.base(0,[(x,0,z) for x,z in((-3,-27),(0,-27),(3,-27),(-6,-27),(6,-27),(9,-27),(-9,-27),(12,-27))],0);c.base(1,[(x,0,z) for x,z in((-3,27),(0,27),(3,27),(-6,27),(6,27),(9,27),(-9,27),(12,27))],180)
     [c.depot('munitions',*p) for p in((-10.4,-8,0),(10.4,14.8,0),(-19,8.4,0),(0,-28,0),(0,28,0),(8.4,-14.8,y),(-8.6,14.8,y),(5,0,7.2))];[c.depot('soins',*p) for p in((-19,-14.8,0),(19,1,0),(-19,1,y),(19,1,y),(-26,24,0))];return c
-TOUT=dict(medina=medina,port=port,fort=fort,bourg=bourg,tour=tour)
+from cartes2 import TOUT2
+TOUT=dict(medina=medina,port=port,fort=fort,bourg=bourg,tour=tour,**TOUT2)
 if __name__=='__main__':
     a=sys.argv[1:];q=int(a[a.index('-q')+1]) if '-q' in a else 96;l=int(a[a.index('-l')+1]) if '-l' in a else 2048;ids=[x for x in a if x in TOUT] or list(TOUT)
     for i in ids: TOUT[i]().fabrique(l,q)

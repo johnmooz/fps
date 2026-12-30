@@ -7,9 +7,17 @@ for k in AC.files:
 BB={n:(np.min([d['p'].min(0) for d in o.values()],0),np.max([d['p'].max(0) for d in o.values()],0)) for n,o in ACC.items()}
 EMI={'lampe':(9,7,4.6),'lampeF':(6,7,8),'neonR':(6,1,.5),'neonB':(.8,3,7),'ecranA':(.5,.9,1.4)}
 OUV={'d':(1.06,0,2.15,'porte'),'D':(1.9,0,2.35,'porte2'),'o':(1.3,0,2.3,None),'O':(2.4,0,2.6,None),'g':(3.6,0,3.0,None),'w':(1.25,.95,1.2,'vitre'),'W':(2.3,.9,1.4,'vitre'),'f':(2.2,.06,2.4,'vitre'),'F':(3.4,.06,2.5,'vitre'),'s':(.95,1.65,.55,'vitre'),'v':(1.05,.9,1.4,'volets'),'b':(1.0,1.0,1.15,None),'B':(1.8,1.0,1.3,None)}
+BOIS='pinG pinH arbreMort troncC souche bois charretteF puits tente cactus attache abreuvoir diligence kiosque'.split()
+_t=lambda R,h=4:[(-R,0,-R,R,h,R)]
+COL=dict(pinG=_t(.3,5),pinH=_t(.32,5),arbreMort=_t(.26,3),cactus=_t(.24,2.8),jardiniere=[(-.8,0,-.8,.8,.62,.8),(-.12,.6,-.12,.12,3,.12)],parasol=_t(.05,2),torche=[],ferme=[],voie=[],horlogeG=[],lustre=[],grueTour=[(-1.7,0,-1.7,1.7,.6,1.7),(-.87,.6,-.87,-.5,12,-.5),(.5,.6,-.87,.87,12,-.5),(-.87,.6,.5,-.5,12,.87),(.5,.6,.5,.87,12,.87)],eolienne=[(a-.12,0,b-.12,a+.12,3,b+.12) for a in(-.95,.95) for b in(-.95,.95)],
+ grille=[(-1.25,0,-.04,1.25,2.1,.04)],troncC=[(-.36,0,-2.6,.36,.7,2.6)],souche=_t(.4,.52),feuCamp=_t(.6,.3),tente=[(-1.1,0,-1.3,-.55,.75,1.3),(.55,0,-1.3,1.1,.75,1.3),(-.55,.9,-1.3,.55,1.5,1.3)],puits=[(-1.1,0,-1.1,1.1,1.0,1.1)],poteauF=[(-.25,0,-.25,.25,4.2,.25)],panierB=[(-.6,0,-2,.6,.4,-.8),(-.1,0,-1.3,.1,3,-1.1),(-.9,2.88,-.04,.9,3.95,.04)],butS=[(-1.6,0,-.05,-1.48,2.05,.05),(1.48,0,-.05,1.6,2.05,.05)],filetT=[(-4.25,0,-.03,4.25,1.02,.03)],
+ gradins=[(-3,0,-.4-.8*k,3,.4+.4*k,.4-.8*k) for k in range(4)],toboggan=[(-3.6+a-.1,0,b-.1,-3.4+a+.1,4,b+.1) for a,b in((3.2,1.8),)],plongeoir=[(-.5,0,-1.1,-.3,2.4,-.9),(.3,0,-1.1,.5,2.4,-.9),(-.5,2.35,-1.2,.5,2.45,.4),(-.3,2.45,.4,.3,2.54,3.2)],portique=[(-.62,0,-.3,-.48,2.2,.3),(.48,0,-.3,.62,2.2,.3)],borne=[(-.1,0,-.1,.1,1,.1)],
+ bus=[(-1.2,0,-4.45,1.2,4.25,4.5)],kiosque=[(-1.3,0,-.85,1.3,2.5,.85)],pelleteuse=[(-1.3,0,-1.9,1.3,1.8,1.7),(-1.3,1.8,-.5,-.2,2.9,1.15),(-.2,.4,3.4,.9,1.8,4.9)],diligence=[(-1,0,-1.9,1,2.4,1.9)],charretteF=[(-.95,0,-1.3,.95,1.5,1.3)],canon=[(-.5,0,-1.3,.5,1.0,1)],tuyauxC=[(-1.55,0,-1.25,1.55,1,1.25),(-1.02,1,-1.25,1.02,1.9,1.25)],
+ colonne=_t(.3,3),mannequin=_t(.25,1.8),mannequinB=_t(.25,1.8),feuR=_t(.1,3),chariotB=[(-.75,0,-1.5,.75,1.85,1.5)],bateau=[],bogie=[],toitWagon=[],motrice=[(-1.45,0,-5.5,1.45,3.9,5.8)],motriceR=[(-1.45,0,-5.5,1.45,3.9,5.8)],toileA=[],portrait=[],portrait2=[],miroir=[],banniereR=[],banniereB=[],bougies=[],attentes=[],herbeT=[],herbeH=[],fougere=[],buisson=[],rocherP=[],fers=[(-.35,0,-2.7,.35,.25,2.7)],plongeoirB=[],heurtoir=[(-1.2,0,-.2,1.2,1.2,.4)],
+ avion=[(-1.75,1.5,-7.1,1.75,2.86,11.3)]+[(s*1.7-.22,2.86,a,s*1.7+.22,5.2,b) for s in(-1,1) for a,b in((-7.1,-5),(-3.8,7.7),(8.9,11.3))]+[(-1.7,5.0,-7.1,1.7,5.7,11.3),(-1.9,1.6,-7.3,1.9,5.7,-7.0),(-1.9,1.6,11.1,1.9,5.6,15),(-1.6,2.2,-17,1.6,5.6,-7.3)]+[(s*4.2-2.5,2.45,-2.4,s*4.2+2.5,2.8,3.2) for s in(-1,1)]+[(s*10-3.4,2.7,-3.8,s*10+3.4,3.2,-.2) for s in(-1,1)]+[(s*5.2-.8,.75,1,s*5.2+.8,2.35,4.4) for s in(-1,1)]+[(s*2.4-.45,0,-1.3,s*2.4+.45,2.5,-.3) for s in(-1,1)]+[(-.35,0,10.6,.35,1.6,11.4)])
 class Carte:
     def __init__(s,id,nom,desc,ciel,soleil,csol,zen,hor,sol,lim,expo=1,brume=None,rot=0,ambiance='vent'):
-        s.id=id;s.J=dict(id=id,nom=nom,desc=desc,ciel=ciel,rot=rot,soleil=list(np.array(soleil)/np.linalg.norm(soleil)),csol=csol,expo=expo,brume=brume or ['#c8d4de',60,240],lim=lim,ambiance=ambiance,portes=[],vitres=[],echelles=[],mobiles=[],depots=[],sites=[],bases=[[],[]],pentes=[])
+        s.id=id;s.J=dict(id=id,nom=nom,desc=desc,ciel=ciel,rot=rot,soleil=list(np.array(soleil)/np.linalg.norm(soleil)),csol=csol,expo=expo,brume=brume or ['#c8d4de',60,240],lim=lim,ambiance=ambiance,portes=[],vitres=[],echelles=[],mobiles=[],depots=[],sites=[],bases=[[],[]],pentes=[],panneaux=[],feux=[],air=None)
         s.zen,s.hor,s.sol=zen,hor,sol;s.F=[];s.S=[];s.PV=[];s.L=[];s.B=[];s.cadre='boisF';s.porteM='noyer';s.linteau=None
     # ---- briques
     def quad(s,o,du,dv,mat,uv=None):
@@ -141,7 +149,9 @@ class Carte:
     def pose(s,n,x,z,y=0,r=0,solide=True,e=1,ry=None):
         a=math.radians(r);C,Sn=math.cos(a),math.sin(a);R=np.array([[C,0,Sn],[0,1,0],[-Sn,0,C]])
         s.PV.append((n,R,np.array([x,y,z],float),e))
-        if solide:
+        if solide and n in COL:
+            for a0,b0,c0,a1,b1,c1 in COL[n]: Q=np.array([[u,0,w] for u in(a0,a1) for w in(c0,c1)])@R.T*e;s.S.append([x+Q[:,0].min(),y+b0*e,z+Q[:,2].min(),x+Q[:,0].max(),y+b1*e,z+Q[:,2].max(),'b' if n in BOIS else 'm',1])
+        elif solide:
             lo,hi=BB[n];P=np.array([[u,0,w] for u in(lo[0],hi[0]) for w in(lo[2],hi[2])])*e;q=abs((r%90)-45);k=1 if q>40 else .82
             if n in('sapin','sapin2','palmier','arbre'): P=np.array([[-.17,0,-.17],[.17,0,.17]]);hi=[0,3]
             if n in('lampadaire','lanterne'): P=np.array([[-.1,0,-.1],[.1,0,.1]])
@@ -154,6 +164,19 @@ class Carte:
                 for u in(-3,3):
                     for w in(-2.2,2.2): Q=np.array([u,0,w])@R.T;s.S.append([x+Q[0]-.25,y,z+Q[2]-.25,x+Q[0]+.25,y+12,z+Q[2]+.25,'m',1])
             else: s.S.append([x+P[:,0].min(),y+max(0,float(lo[1]))*0,z+P[:,2].min(),x+P[:,0].max(),y+hi[1]*e,z+P[:,2].max(),t,1])
+    def pan(s,x0,z0,x1,z1,y0,y1,d,mat,base=None,cote=None):
+        """sol en pente visible et praticable, qui monte vers d"""
+        b=y0 if base is None else base;w,L,h=x1-x0,z1-z0,y1-y0;s.pente(x0,z0,x1,z1,y0,y1,d,b);s.quad(*{'N':((x0,y0,z1),(w,0,0),(0,h,-L)),'S':((x1,y0,z0),(-w,0,0),(0,h,L)),'E':((x0,y0,z0),(0,0,L),(w,h,0)),'W':((x1,y0,z1),(0,0,-L),(-w,h,0))}[d],mat)
+        if cote:
+            n=max(4,round(h/.12));N=d in 'NS'
+            for i in range(n):
+                t0,t1=i/n,(i+1)/n;yy=y0+h*(t0+.0)
+                if d in 'NW': t0,t1=1-t1,1-t0
+                if N: a,q=z0+L*t0,z0+L*t1;s.boite(x0-.02,b-.02,a,x0+.06,yy+h/n,q,cote,False);s.boite(x1-.06,b-.02,a,x1+.02,yy+h/n,q,cote,False)
+                else: a,q=x0+w*t0,x0+w*t1;s.boite(a,b-.02,z0-.02,q,yy+h/n,z0+.06,cote,False);s.boite(a,b-.02,z1-.06,q,yy+h/n,z1+.02,cote,False)
+    def tapis(s,x0,z0,x1,z1,mat,y=.02): s.boite(x0,y-.12,z0,x1,y,z1,mat,False,faces='Y')
+    def panneau(s,t,x,y,z,r,w,h,fg='#ffffff',bg='#1f4f9c',lum=0): s.J['panneaux'].append([t,x,y,z,r,w,h,fg,bg,lum])
+    def feu(s,x,y,z,k=1,lum=14): s.J['feux'].append([x,y,z,k]);s.L.append((x,y+.7*k,z,*(np.array((1,.42,.12))*lum*2.2),.2*k,0,-1,0,-1)) if lum else None
     def mob(s,n,x,z,y=0,r=0): s.J['mobiles'].append([n,x,y,z,r])
     def lampe(s,x,y,z,c=(1,.82,.55),p=10,r=.06,prop=None,rot=0,dir=(0,-1,0),co=-1):
         if prop: s.pose(prop,x,z,y,rot,False)
@@ -235,5 +258,5 @@ class Carte:
                 p,nr,u,i=(np.concatenate(g[k]) for k in 'pnui');p,nr,u=p.astype('f4'),nr.astype('f4'),u.astype('f4');i=i.astype('u4');v=V[np.concatenate(g['s'])];x=np.c_[np.clip(np.sqrt(np.clip(v[:,:3],0,EC)/EC)*255,0,255),np.clip(v[:,3]*255,0,255)].astype('u1')
             nr4=np.zeros((len(p),4),'i1');nr4[:,:3]=np.clip(np.round(nr*127),-127,127);G.append([m,t,len(p),len(i),bloc(p),bloc(nr4),bloc(u),bloc(x),bloc(i)])
         pr=np.zeros((len(P),7),'u1');pr[:,:6]=np.clip(np.sqrt(np.clip(P[:,:6],0,EC)/EC)*255,0,255);pr[:,6]=np.where(P[:,6]<0,255,np.clip(P[:,6]*254,0,254));s.J['sondes']=[L[0],.7,L[1],*sp,gx,gy,gz,bloc(pr)]
-        s.J['geo']=G;r=lambda a:[round(x,3) if isinstance(x,float) else x for x in a];s.J['solides']=[r(b) for b in s.S];s.J['pentes']=[r(b) for b in s.J['pentes']];s.J['lampes']=[r(l[:6]) for l in s.L]
-        open(out+'.bin','wb').write(B);json.dump(s.J,open(out+'.json','w'),separators=(',',':'),default=float);print(out,len(B)//1024,'Ko',{k:os.path.getsize(out+k)//1024 for k in('_l.webp','_s.webp','.json')},'moy',E[S>0].mean() if (S>0).any() else 0,flush=True)
+        s.J['geo']=G;r=lambda a:[round(x,3) if isinstance(x,float) else x for x in a];s.J['solides']=[r(b) for b in s.S];s.J['pentes']=[r(b) for b in s.J['pentes']];s.J['lampes']=[r(l[:7]) for l in s.L]
+        import gzip;open(out+'.binz','wb').write(gzip.compress(bytes(B),9,mtime=0));json.dump(s.J,open(out+'.json','w'),separators=(',',':'),default=float);print(out,len(B)//1024,'Ko brut',os.path.getsize(out+'.binz')//1024,'Ko',{k:os.path.getsize(out+k)//1024 for k in('_l.webp','_s.webp','.json')},'moy',E[S>0].mean() if (S>0).any() else 0,flush=True)
